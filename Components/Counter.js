@@ -1,11 +1,19 @@
 import {StyleSheet, Button, View, Text} from "react-native";
-import React from "react";
+import React, {useState} from "react";
 
 
 export default function Counter() {
 
 
-    const [count, setcount] = React.useState(0);
+    const [count, setcount] = useState(0);
+
+    const [isVisible, setIsVisible] = useState(true);
+
+    const toggleVisibility = () => {
+
+        setIsVisible(previousState => !previousState);
+
+    };
 
 
     return (
@@ -14,10 +22,14 @@ export default function Counter() {
         <View style={styles.container}>
 
 
-            <Text>pressed {count} times</Text>
+            {isVisible && (
+            <Text>pressed {count} times</Text>)}
 
 
-            <Button title='+1' onPress={() => setcount(count + 1)}/>
+            <Button title='+1' onPress={() => setcount(count + 1)  }/>
+
+            <Button  title={isVisible ? "Hide Text" : "Show Text"}
+                     onPress={toggleVisibility} />
 
 
         </View>
